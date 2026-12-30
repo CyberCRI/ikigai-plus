@@ -42,7 +42,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #000;outline-offset:4px}
 .ring{fill:none;vector-effect:non-scaling-stroke}
 #labels text{font-family:var(--display);font-weight:700;font-size:17px;fill:#000;text-anchor:middle}
 .move #cam{transition:transform .9s cubic-bezier(.6,0,.2,1)}
-.move.rise #cam{transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.move.rise #cam{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .move .disc,.move .ring{transition:transform .9s cubic-bezier(.3,0,.2,1),fill .6s,fill-opacity .6s,opacity .6s}
 .move .sun,.move .glow{transition:opacity .6s}
 
@@ -69,7 +69,7 @@ section{position:relative;flex:1;display:flex;flex-direction:column;text-align:c
 #hook{margin-top:14px;font-size:min(62px,14.6vw);line-height:1;text-wrap:balance}
 #intro.wait #hook,#intro.wait .pill{opacity:0}
 #intro.wait #hook{transform:translateY(20px)}
-.move #hook,.move #intro .pill{transition:opacity .8s .3s,transform .9s .3s cubic-bezier(.2,.8,.2,1)}
+.move #hook,.move #intro .pill{transition:opacity .5s .15s,transform .5s .15s cubic-bezier(.2,.8,.2,1)}
 
 #about{padding:16px 0 24px}
 #about .words{padding:0 var(--gutter);display:flex;flex-direction:column;gap:14px}
@@ -448,7 +448,7 @@ if (calm.matches) $("intro").classList.remove("wait");
 show(false);
 void app.offsetWidth;
 app.classList.add("move");
-if (!calm.matches) setTimeout(function(){ $("intro").classList.remove("wait"); if (step === -2) draw(); }, 900);
+if (!calm.matches) setTimeout(function(){ $("intro").classList.remove("wait"); if (step === -2) draw(); }, 300);
 var width = innerWidth, height = innerHeight;
 addEventListener("resize", function(){ if (innerWidth !== width || Math.abs(innerHeight - height) > 1) { width = innerWidth; height = innerHeight; redraw(); } });
 // Keep the circles locked to the layout if anything moves after drawing (late fonts, larger text settings)
